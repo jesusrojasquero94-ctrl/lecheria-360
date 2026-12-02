@@ -57,11 +57,12 @@ const pantalla = S => {
   } else if (id === 'listo') {
     const L = dia(S), hoy = L.filter(x => x.now || new Date(x.at).toDateString() === new Date().toDateString()), semana = L.filter(x => !hoy.includes(x));
     const fallas = S.services.filter(x => x.status !== 'ok' && (x.sectors || []).includes(me.sector));
-    const fila = x => `<li style="margin:6px 0"><b>${esc(x.t)}</b>${x.s ? `<br><small class="fine">${esc(x.s)}</small>` : ''}</li>`;
+    const diaDe = x => { const d = new Date(x.at).toLocaleDateString('es-VE', { weekday: 'long' }); return d.charAt(0).toUpperCase() + d.slice(1); };
+    const fila = (x, conDia) => `<li style="margin:6px 0"><b>${conDia ? esc(diaDe(x)) + ': ' : ''}${esc(x.t)}</b>${x.s ? `<br><small class="fine">${esc(x.s)}</small>` : ''}</li>`;
     body = `<h1>Así está ${esc(me.sector)} hoy</h1>
       <div class="bv-card"><h3>Servicios en tu sector</h3>${S.services.map(x => { const mal = fallas.includes(x); return `<span class="bv-tag${mal ? ' ' + A.SVC[x.status][1] : ''}">${esc(x.n)}: ${mal ? esc(A.SVC[x.status][0].toLowerCase()) : 'normal'}</span>`; }).join('')}</div>
-      <div class="bv-card"><h3>Hoy</h3>${hoy.length ? `<ul style="margin:0;padding-left:18px">${hoy.slice(0, 4).map(fila).join('')}</ul>` : '<p class="fine">Nada pendiente hoy. ¡Disfruta Lechería!</p>'}</div>
-      ${semana.length ? `<div class="bv-card"><h3>Esta semana</h3><ul style="margin:0;padding-left:18px">${semana.slice(0, 4).map(fila).join('')}</ul></div>` : ''}
+      <div class="bv-card"><h3>Hoy</h3>${hoy.length ? `<ul style="margin:0;padding-left:18px">${hoy.slice(0, 4).map(x => fila(x)).join('')}</ul>` : '<p class="fine">Nada pendiente hoy. ¡Disfruta Lechería!</p>'}</div>
+      ${semana.length ? `<div class="bv-card"><h3>Esta semana</h3><ul style="margin:0;padding-left:18px">${semana.slice(0, 5).map(x => fila(x, true)).join('')}</ul></div>` : ''}
       <div class="bv-card"><h3>Para que la Alcaldía te responda</h3><p class="fine">Tu nombre y teléfono van con tus reportes y alertas. Se guardan solo en este teléfono.</p>
         <label>Nombre y apellido<input id="bvNombre" value="${esc(st.nombre)}" autocomplete="name"></label>
         <label>Teléfono<input id="bvTel" value="${esc(st.tel)}" inputmode="tel" autocomplete="tel" placeholder="0414 555 0101"></label></div>`;
