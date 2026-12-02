@@ -26,6 +26,12 @@ El **recorrido guiado** (botón en la portada y en cada portal) ejecuta el ciclo
 alerta SOS, despacho, reporte con foto, solicitud, cotización, adjudicación, avance, calificación,
 estado de la ciudad, WiFi y panel de la Alcaldía.
 
+## Novedades de la versión 3.4
+
+- **Bienvenida del ciudadano** (`#/ciudadano/bienvenida`, `bienvenida.js`): la primera vez que alguien abre el portal ya no ve los datos de una vecina de ejemplo. Responde si vive en Lechería o está de visita; el vecino elige su sector (o usa su ubicación), su contacto de emergencia y si quiere avisos de cortes, y ve **«Así está tu sector hoy»**: servicios, camión de basura y cortes de su sector. Nombre y teléfono se piden al final y se pueden dejar para después. Quien está de visita ve playas, eventos y emergencias, y entra a «Conoce Lechería» o a la guía en inglés.
+- Cada respuesta cambia la app: el sector manda en «Mi día», alertas y cortes; el contacto viaja en el SOS y el SMS; los avisos activan las notificaciones del teléfono.
+- No se bloquea nunca Emergencias, SOS ni Teléfonos, y no aparece en el recorrido guiado ni en la vista en vivo. Al elegir, se borran el contacto y los datos de la vecina de ejemplo para que un SOS no avise a quien no corresponde.
+
 ## Novedades de la versión 3.3
 
 - **Mi día en Lechería** (`#/ciudadano/midia`): lo que le toca a cada vecino hoy y esta semana según su sector: camión de basura, cortes programados, servicios con fallas, citas, eventos, asambleas, reservas, votaciones y vacunas de la mascota. Un resumen aparece en el inicio.
@@ -102,6 +108,7 @@ ciudad.js               Inicio con la ciudad, Conoce Lechería, trámites y aten
 emergencia.js           Emergencias sin internet
 vida.js     Mi día, comercio y empleo, comunidad, salud, mascotas y guía en inglés
 inmuebles.js            Hospedaje, compra y alquiler, portal MLS y Cámara Inmobiliaria
+bienvenida.js           Bienvenida del ciudadano (v3.4)
 ciudad.css              Estilos de la versión 3
 tema.css                Tema 2027: marca y dashboard modernos
 landing.js              Portada, vista en vivo y recorrido guiado

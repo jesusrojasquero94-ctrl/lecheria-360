@@ -88,6 +88,7 @@ if (A.tram) A.tram(S).filter(t => t.mine && t.status !== 'respondida').slice(0, 
 return out.filter(x => x.at < end).sort((a, b) => (b.now ? 1 : 0) - (a.now ? 1 : 0) || a.at - b.at); };
 const itemRow = x => `<a class="vx-item${x.tone ? ' t-' + x.tone : ''}" href="${x.href}"><time>${x.now ? 'Ahora' : hm(new Date(x.at).getHours() * 60 + new Date(x.at).getMinutes())}</time><span class="vx-ic">${ic(x.i, 18)}</span><span><b>${esc(x.t)}</b><small>${esc(x.s || '')}</small></span></a>`;
 const group = list => { const g = {}; list.forEach(x => { const k = x.now ? ld(0) : ld(Math.round((new Date(new Date(x.at).toDateString()) - new Date(new Date().toDateString())) / D)); (g[k] = g[k] || []).push(x); }); return Object.keys(g).sort().map(k => `<h3 class="vx-day">${dayName(k)}</h3><div class="vx-list">${g[k].map(itemRow).join('')}</div>`).join(''); };
+A.vida.myDay = myDay; // la usa la bienvenida del ciudadano para mostrar «Así está tu sector hoy»
 
 /* ---------- pantallas del vecino ---------- */
 const P = A.cz.pages, shell = A.cz.shell;
